@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  meals       Meal[]
+  activities  Activity[]
+  habits      Habit[]
+  biometrics  Biometric[]
+}
+
+model Meal {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  calories    Int
+  protein     Int
+  carbs       Int
+  fats        Int
+  time        String
+  createdAt   DateTime @default(now())
+}
+
+model Activity {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title          String
+  caloriesBurned Int
+  time           String
+  createdAt      DateTime @default(now())
+}
+
+model Habit {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String   // "Hydration", "Mindfulness", "Movement"
+  completed Int      @default(0)
+  total     Int      @default(3)
+  date      DateTime @default(now())
+}
+
+model Biometric {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weight    Float?
+  sleepHrs  Float?
+  heartRate Int?
+  date      DateTime @default(now())
+}
