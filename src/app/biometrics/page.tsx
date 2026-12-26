@@ -26,7 +26,7 @@ function StatCard({ icon: Icon, label, value, unit, trend, trendValue }: {
         <span style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--text-main)' }}>{value}</span>
         <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginLeft: '0.3rem' }}>{unit}</span>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
+      <div style={{ display: 'flex', alignItemss: 'center', gap: '0.4rem', fontSize: '0.85rem' }}>
         {trend === 'down' ? <TrendingDown size={14} color="#22c55e" /> : <TrendingUp size={14} color="#ef4444" />}
         <span style={{ color: trend === 'down' ? '#22c55e' : '#ef4444', fontWeight: 600 }}>{trendValue}</span>
         <span style={{ color: 'var(--text-muted)' }}>vs last week</span>
